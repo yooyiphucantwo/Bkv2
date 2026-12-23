@@ -1,0 +1,12 @@
+=== STATE CARD ===
+Goal | Sinh nhật Vy: mobile 3D anime birthday game, night of 24–25/01/2027.
+Core rules | GitHub Pages Deploy from branch; no Actions/npm/build/server; plain ES modules; pinned CDN; relative paths; .nojekyll. Android Chrome 11–16 landscape, target 30 FPS, Low/Medium/High, on-screen errors. No real face photos in public repo; personal photos stay in IndexedDB. Never code before BUILD. Before editing an existing file, inspect its current content.
+Characters and pronouns | Khánh Vy: born 25/01/2008; 156 cm, 45 kg; gentle, sweet, headstrong, understanding. Phúc An / Ansel: born 07/04/2008; 170 cm, 55 kg. An says “Tôi”, calls Vy “Bà”. Vy says “Tui”, calls An “Ông”. Guests speak casually.
+Library versions | Three.js 0.188.0 via jsDelivr import map. No physics or other external library.
+Files | index.html: entry. .nojekyll: Pages. css/game.css: UI. js/main.js: bootstrap. js/core/: renderer, loop, input, physics, clock, settings, interactions, loader, errors. js/ui/UIController.js: menus/HUD. js/modules/moduleList.js: sole module list. js/world/HouseWorld.js: house/yard. js/world/HouseFurnishings.js: materials/furniture. js/world/NightSky.js: sky. js/world/TestRoom.js: retained but inactive. data/game-config.json: settings. assets/audio/happy-birthday.m4a: birthday song. Other asset folders contain readme.txt placeholders.
+Module interfaces and events | ModuleLoader imports each module and calls install(context); context includes THREE, scene, camera, renderer, physics, interactions, input, player, ui, settings, config. install returns optional disposer. InteractionRegistry.register({object,label,maxDistance,onInteract}).
+Saved-data keys | localStorage: sinhnhatvy.settings.v1. IndexedDB: not implemented yet.
+Builds done | 2/8. BUILD 1 foundation; BUILD 2 house, rooms, doors/windows, switches, shed, yard, neighbors, boundary, night sky.
+Known bugs | Direct WebGL and Android FPS not verified because headless Chromium could not initialize EGL. Confirm house traversal, door/window toggles and FPS on GitHub Pages. BUILD 1 test room remains on disk but is not loaded.
+Next step | Test BUILD 2 on phone. Then BUILD 3. Do not overwrite other existing files without reviewing their current contents.
+=== END ===
